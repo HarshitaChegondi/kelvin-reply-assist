@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Human-in-the-loop support reply review for Kelvin Home Appliances">
+  <title>Kelvin Reply Assist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Kelvin Reply Assist home">
+        <span class="brand-mark">K</span>
+        <span><strong>Kelvin</strong><small>Reply Assist</small></span>
+      </a>
+      <nav aria-label="Workspace">
+        <button class="nav-item active"><span>✦</span> Review queue <b id="navCount">24</b></button>
+        <button class="nav-item"><span>✓</span> Approved <b id="approvedCount">0</b></button>
+        <button class="nav-item"><span>↗</span> Escalated <b>0</b></button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot"></span>
+        <div><strong>Draft mode</strong><p>No email is sent from this demo.</p></div>
+      </div>
+      <div class="operator"><span class="avatar">HC</span><div><strong>Customer ops</strong><small>Reviewer</small></div><span>•••</span></div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div><p class="eyebrow">Thursday inbox · 11 Dec</p><h1>Review queue</h1></div>
+        <div class="top-actions"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search subject or ticket" aria-label="Search messages"></label><button class="icon-btn" title="Notifications">♢</button></div>
+      </header>
+
+      <section class="overview" aria-label="Queue summary">
+        <article><span class="metric-icon lilac">✦</span><div><strong id="totalMetric">24</strong><small>Messages processed</small></div><em>100%</em></article>
+        <article><span class="metric-icon mint">✓</span><div><strong id="readyMetric">—</strong><small>Ready to send</small></div><em class="positive">Ticket-backed</em></article>
+        <article><span class="metric-icon peach">!</span><div><strong id="reviewMetric">—</strong><small>Need a person</small></div><em>Protected</em></article>
+        <article><span class="metric-icon blue">◷</span><div><strong>&lt; 1s</strong><small>Batch processing</small></div><em>Local</em></article>
+      </section>
+
+      <section class="workspace">
+        <div class="inbox-panel">
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-filter="all">All <span id="allTab">24</span></button>
+            <button class="tab" data-filter="needs_review">Needs review <span id="reviewTab">—</span></button>
+            <button class="tab" data-filter="ready_to_send">Ready <span id="readyTab">—</span></button>
+          </div>
+          <div class="list-heading"><span>Customer messages</span><button id="prioritySort" title="Put urgent messages first">Priority ↕</button></div>
+          <div id="messageList" class="message-list" aria-live="polite"></div>
+        </div>
+
+        <article id="detail" class="detail-panel" aria-live="polite">
+          <div class="empty-state"><span>✦</span><h2>Select a message</h2><p>Review the evidence, decision and proposed reply.</p></div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
+

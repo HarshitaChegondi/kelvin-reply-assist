@@ -53,7 +53,7 @@ def main() -> None:
         return
     generate()
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
-    print(f"Kelvin Reply Assist → http://127.0.0.1:{args.port}")
+    print(f"Kelvin Reply Assist: http://127.0.0.1:{args.port}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
